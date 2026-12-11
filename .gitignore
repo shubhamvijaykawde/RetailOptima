@@ -1,0 +1,42 @@
+# Data (tracked by DVC, never by git)
+data/
+
+# Experiment tracking and run outputs
+mlruns/
+mlartifacts/
+mlflow.db
+outputs/
+multirun/
+
+# Environments
+.venv/
+venv/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Credentials (never commit)
+kaggle.json
+.env
+.env.*
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

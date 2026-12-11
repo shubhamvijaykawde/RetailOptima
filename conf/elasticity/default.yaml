@@ -1,0 +1,14 @@
+# Causal price elasticity on the weekly item-store panel (CLAUDE.md section 3.2).
+outcome: log1p_units              # log(1 + units)
+treatment: log_rel_price          # log(price / regular price)
+min_price_changes: null           # TODO(phase 4): minimum within-item price changes to keep an item
+
+dml:
+  estimator: LinearDML
+  nuisance_model: lightgbm
+  cv_folds: null                  # TODO(phase 4): cross-fitting folds
+  heterogeneity: [dept_id]        # X; optionally add store_id
+  controls: [week_of_year, event, snap, store_id, trend, hist_mean_demand]   # W
+  ci_level: 0.95
+
+doubleml_crosscheck: false        # optional DoubleML PLR cross-check

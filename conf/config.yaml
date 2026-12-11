@@ -1,0 +1,23 @@
+# Root Hydra config. Compose with retailoptima.utils.config.load_config(overrides=[...])
+# or from a script decorated with @hydra.main(config_path="../conf", config_name="config").
+defaults:
+  - data: default
+  - forecast: default
+  - backtest: default
+  - elasticity: default
+  - optimization: default
+  - _self_
+
+seed: 42
+
+# All paths are relative to the project root (resolved by retailoptima.utils.paths).
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  reports: reports
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  artifact_dir: mlruns
+  experiment_name: retailoptima

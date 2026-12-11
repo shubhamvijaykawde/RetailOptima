@@ -1,0 +1,5 @@
+# Rolling-origin backtest (CLAUDE.md section 3.1).
+n_folds: 4
+horizon: 28          # days
+step: 28             # days between forecast origins
+last_day: 1941       # last fold ends at d_1941

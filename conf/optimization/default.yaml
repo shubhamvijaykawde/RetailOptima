@@ -1,0 +1,9 @@
+# Promotion optimization as a multiple-choice knapsack MILP (CLAUDE.md section 3.3).
+discount_levels: [0.0, 0.05, 0.10, 0.15, 0.20, 0.25]
+cap_at_dept_historical_max: true   # never offer a deeper discount than seen in the data
+horizon_weeks: 4
+scope: per_store                   # per_store | all_ca  -- TODO(phase 5): confirm
+objective: margin                  # revenue | margin (margin uses the assumed cost_ratio)
+budget: null                       # TODO(phase 5): markdown-spend budget B
+max_promoted_per_dept: null        # optional cap on promoted items per department
+solver: highs                      # Pyomo + HiGHS (highspy); SciPy milp as fallback
