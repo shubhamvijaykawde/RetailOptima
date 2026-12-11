@@ -1,0 +1,32 @@
+{
+  "calendar": {
+    "baseline_rss_mb": 58.9,
+    "peak_rss_mb": 95.5,
+    "rows_out": 1969,
+    "wall_s": 0.02
+  },
+  "panel": {
+    "baseline_rss_mb": 59.0,
+    "peak_rss_mb": 1022.2,
+    "rows_out": 1230441,
+    "wall_s": 0.46
+  },
+  "prices": {
+    "baseline_rss_mb": 58.9,
+    "peak_rss_mb": 856.7,
+    "rows_out": 1253433,
+    "wall_s": 0.54
+  },
+  "profile": {
+    "baseline_rss_mb": 58.9,
+    "peak_rss_mb": 1850.2,
+    "rows_out": 11,
+    "wall_s": 1.95
+  },
+  "sales": {
+    "baseline_rss_mb": 58.9,
+    "peak_rss_mb": 1448.4,
+    "rows_out": 8584347,
+    "wall_s": 1.77
+  }
+}

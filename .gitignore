@@ -1,5 +1,6 @@
-# Data (tracked by DVC, never by git)
-data/
+# Data (tracked by DVC, never by git); only the DVC pointer file for raw data is committed
+/data/*
+!/data/raw.dvc
 
 # Experiment tracking and run outputs
 mlruns/

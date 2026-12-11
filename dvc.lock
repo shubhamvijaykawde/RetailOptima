@@ -1,0 +1,87 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd:
+    - python -m retailoptima.data.pipeline calendar
+    - python -m retailoptima.data.pipeline prices
+    - python -m retailoptima.data.pipeline sales
+    - python -m retailoptima.data.pipeline panel
+    - python -m retailoptima.data.pipeline profile
+    deps:
+    - path: conf/config.yaml
+      hash: md5
+      md5: 28751d4238b5ed1421533ae22b745f47
+      size: 604
+    - path: data/raw
+      hash: md5
+      md5: 52cfb8e32c87927f301554f41048ce41.dir
+      size: 325235772
+      nfiles: 3
+    - path: src/retailoptima/data
+      hash: md5
+      md5: b6aa813b03e3a758a6a1b1488915cc34.dir
+      size: 42863
+      nfiles: 9
+    - path: src/retailoptima/utils
+      hash: md5
+      md5: 58179163036e9c80dc0a28d4d374544f.dir
+      size: 7058
+      nfiles: 6
+    params:
+      conf/data/default.yaml:
+        category: FOODS
+        depts:
+        - FOODS_1
+        - FOODS_2
+        - FOODS_3
+        drop_prelaunch: true
+        files:
+          calendar: calendar.csv
+          sales: sales_train_evaluation.csv
+          prices: sell_prices.csv
+        intermittency:
+          adi_cut: 1.32
+          cv2_cut: 0.49
+        outputs:
+          calendar: calendar.parquet
+          prices: prices_ca_foods.parquet
+          sales_daily: sales_daily.parquet
+          weekly_panel: weekly_panel.parquet
+          reports_dir: data
+          profile: data_profile.json
+          steps: ingest_steps.json
+        promo:
+          threshold: 0.95
+          window_weeks: 8
+          strict_less_than: true
+        state: CA
+        stores:
+        - CA_1
+        - CA_2
+        - CA_3
+        - CA_4
+    outs:
+    - path: data/interim/calendar.parquet
+      hash: md5
+      md5: 9df50add064dc68dea8ae4ec9a8a655c
+      size: 21740
+    - path: data/interim/prices_ca_foods.parquet
+      hash: md5
+      md5: 3155c537d32bdfa40efe8b194387b908
+      size: 466635
+    - path: data/processed/sales_daily.parquet
+      hash: md5
+      md5: f4f0dbc6be04e84f766765a77f419480
+      size: 8655816
+    - path: data/processed/weekly_panel.parquet
+      hash: md5
+      md5: b7323acf33d241981ff0223af298aafa
+      size: 2724496
+    - path: reports/data/data_profile.json
+      hash: md5
+      md5: b39d45686260432dee7ff89d8118c83a
+      size: 8758
+    - path: reports/data/ingest_steps.json
+      hash: md5
+      md5: 4704d82c6458f0dd1fd4e3250826fd66
+      size: 588

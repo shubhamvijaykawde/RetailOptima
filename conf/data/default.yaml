@@ -1,0 +1,43 @@
+# Data scope and derived-signal settings (CLAUDE.md section 2).
+subset: full            # full = CA_1..CA_4; dev = dev_stores only (fast iteration)
+state: CA
+category: FOODS
+stores: [CA_1, CA_2, CA_3, CA_4]
+dev_stores: [CA_1]
+depts: [FOODS_1, FOODS_2, FOODS_3]
+
+files:
+  calendar: calendar.csv
+  sales: sales_train_evaluation.csv
+  prices: sell_prices.csv
+
+# Output file names. Full scope writes to paths.interim / paths.processed;
+# the dev subset writes to a dev/ subfolder so DVC-tracked outputs are never overwritten.
+outputs:
+  calendar: calendar.parquet                # interim
+  prices: prices_ca_foods.parquet           # interim
+  sales_daily: sales_daily.parquet          # processed
+  weekly_panel: weekly_panel.parquet        # processed
+  reports_dir: data                         # under paths.reports
+  profile: data_profile.json
+  steps: ingest_steps.json
+
+# Days before an item-store's first listed price are pre-launch: dropped, not zero demand.
+drop_prelaunch: true
+
+# Promotions are NOT in M5; they are inferred from prices:
+# regular_price = max price over the trailing window_weeks weeks (current week included),
+# promo = price < promo_threshold * regular_price (strict when strict_less_than).
+promo:
+  threshold: 0.95
+  window_weeks: 8
+  strict_less_than: true
+
+# Syntetos-Boylan demand classification cut-offs (ADI = mean interval between non-zero
+# sales, CV2 = squared coefficient of variation of non-zero sizes). Used in the data profile.
+intermittency:
+  adi_cut: 1.32
+  cv2_cut: 0.49
+
+# ASSUMPTION: M5 has no product costs. Unit cost = cost_ratio * regular price.
+cost_ratio: 0.70

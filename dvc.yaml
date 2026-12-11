@@ -1,0 +1,37 @@
+# DVC pipeline (CLAUDE.md section 4): ingest -> features -> backtest -> elasticity -> optimize.
+# Run with the project venv active (`source .venv/bin/activate`), then `dvc repro`.
+# Each ingest step runs in its own process so the recorded peak RSS belongs to that step.
+stages:
+  ingest:
+    cmd:
+      - python -m retailoptima.data.pipeline calendar
+      - python -m retailoptima.data.pipeline prices
+      - python -m retailoptima.data.pipeline sales
+      - python -m retailoptima.data.pipeline panel
+      - python -m retailoptima.data.pipeline profile
+    deps:
+      - data/raw
+      - src/retailoptima/data
+      - src/retailoptima/utils
+      - conf/config.yaml
+    params:
+      - conf/data/default.yaml:
+          - state
+          - category
+          - stores
+          - depts
+          - files
+          - outputs
+          - drop_prelaunch
+          - promo
+          - intermittency
+    outs:
+      - data/interim/calendar.parquet
+      - data/interim/prices_ca_foods.parquet
+      - data/processed/sales_daily.parquet
+      - data/processed/weekly_panel.parquet
+    metrics:
+      - reports/data/ingest_steps.json:
+          cache: false
+      - reports/data/data_profile.json:
+          cache: false

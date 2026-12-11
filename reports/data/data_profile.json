@@ -1,0 +1,417 @@
+{
+  "scope": {
+    "subset": "full",
+    "state": "CA",
+    "category": "FOODS",
+    "stores": [
+      "CA_1",
+      "CA_2",
+      "CA_3",
+      "CA_4"
+    ],
+    "depts": [
+      "FOODS_1",
+      "FOODS_2",
+      "FOODS_3"
+    ],
+    "n_items": 1437,
+    "n_series": 5748,
+    "series_by_store_dept": {
+      "CA_1/FOODS_1": 216,
+      "CA_1/FOODS_2": 398,
+      "CA_1/FOODS_3": 823,
+      "CA_2/FOODS_1": 216,
+      "CA_2/FOODS_2": 398,
+      "CA_2/FOODS_3": 823,
+      "CA_3/FOODS_1": 216,
+      "CA_3/FOODS_2": 398,
+      "CA_3/FOODS_3": 823,
+      "CA_4/FOODS_1": 216,
+      "CA_4/FOODS_2": 398,
+      "CA_4/FOODS_3": 823
+    }
+  },
+  "dates": {
+    "calendar_days": 1969,
+    "calendar_first": "2011-01-29",
+    "calendar_last": "2016-06-19",
+    "sales_first_day": 1,
+    "sales_last_day": 1941,
+    "sales_first_date": "2011-01-29",
+    "sales_last_date": "2016-05-22",
+    "n_weeks_with_sales": 278,
+    "n_partial_weeks_in_panel": 1,
+    "price_weeks_in_file": 282
+  },
+  "rows": {
+    "rows_full_grid": 11156868,
+    "rows_after_drop": 8584347,
+    "rows_dropped_prelaunch": 2572521,
+    "share_rows_dropped": 0.2306,
+    "units_on_dropped_days": 0,
+    "zero_share_full_grid": 0.6011,
+    "zero_share_after_drop": 0.4815
+  },
+  "rows_weekly_panel": 1230441,
+  "rows_prices_in_sales_range": 1230441,
+  "launch": {
+    "n_series": 5748,
+    "n_from_first_day": 2292,
+    "n_launched_later": 3456,
+    "launched_later_by_dept": {
+      "FOODS_1": 460,
+      "FOODS_2": 1016,
+      "FOODS_3": 1980
+    },
+    "launched_later_by_year": {
+      "2011": 883,
+      "2012": 704,
+      "2013": 779,
+      "2014": 676,
+      "2015": 409,
+      "2016": 5
+    },
+    "late_launch_date_min": "2011-02-05",
+    "late_launch_date_median": "2013-02-16",
+    "late_launch_date_max": "2016-02-13",
+    "n_series_never_sold": 0,
+    "days_first_price_to_first_sale": {
+      "n": 5748,
+      "mean": 2.9,
+      "min": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 4.0,
+      "p90": 6.0,
+      "p99": 6.0,
+      "max": 1578.0
+    }
+  },
+  "zero_share": {
+    "daily_overall": 0.4815,
+    "daily_by_dept": {
+      "FOODS_1": 0.5187,
+      "FOODS_2": 0.5483,
+      "FOODS_3": 0.4426
+    },
+    "daily_by_store": {
+      "CA_1": 0.4684,
+      "CA_2": 0.5013,
+      "CA_3": 0.4086,
+      "CA_4": 0.5526
+    },
+    "daily_by_year": {
+      "2011": 0.4274,
+      "2012": 0.4463,
+      "2013": 0.4837,
+      "2014": 0.5092,
+      "2015": 0.5125,
+      "2016": 0.459
+    },
+    "weekly_overall": 0.1823,
+    "weekly_by_dept": {
+      "FOODS_1": 0.1978,
+      "FOODS_2": 0.2065,
+      "FOODS_3": 0.1677
+    },
+    "weekly_full_weeks_only": 0.1822
+  },
+  "intermittency": {
+    "adi_cut": 1.32,
+    "cv2_cut": 0.49,
+    "classes": {
+      "erratic": 274,
+      "intermittent": 3359,
+      "lumpy": 1574,
+      "smooth": 541
+    },
+    "classes_by_dept": {
+      "FOODS_1": {
+        "erratic": 62,
+        "intermittent": 404,
+        "lumpy": 369,
+        "smooth": 29
+      },
+      "FOODS_2": {
+        "erratic": 11,
+        "intermittent": 1243,
+        "lumpy": 235,
+        "smooth": 103
+      },
+      "FOODS_3": {
+        "erratic": 201,
+        "intermittent": 1712,
+        "lumpy": 970,
+        "smooth": 409
+      }
+    },
+    "adi": {
+      "n": 5748,
+      "mean": 2.639,
+      "min": 1.002,
+      "p10": 1.24,
+      "p25": 1.504,
+      "p50": 2.042,
+      "p75": 3.005,
+      "p90": 4.487,
+      "p99": 10.38,
+      "max": 77.095
+    },
+    "cv2": {
+      "n": 5748,
+      "mean": 0.465,
+      "min": 0.014,
+      "p10": 0.252,
+      "p25": 0.335,
+      "p50": 0.421,
+      "p75": 0.531,
+      "p90": 0.688,
+      "p99": 1.337,
+      "max": 6.292
+    },
+    "longest_zero_run_days": {
+      "n": 5748,
+      "mean": 127.0,
+      "min": 1.0,
+      "p10": 12.0,
+      "p25": 29.0,
+      "p50": 82.0,
+      "p75": 154.0,
+      "p90": 328.0,
+      "p99": 755.0,
+      "max": 1608.0
+    },
+    "long_run_threshold_days": 90,
+    "n_series_with_long_zero_run": 2619,
+    "daily_units": {
+      "n": 8584347,
+      "mean": 2.3,
+      "min": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "p50": 1.0,
+      "p75": 2.0,
+      "p90": 6.0,
+      "p99": 24.0,
+      "max": 763.0
+    }
+  },
+  "price_levels": {
+    "sell_price": {
+      "n": 1230441,
+      "mean": 3.24,
+      "min": 0.01,
+      "p10": 1.25,
+      "p25": 1.98,
+      "p50": 2.68,
+      "p75": 3.97,
+      "p90": 5.98,
+      "p99": 10.98,
+      "max": 19.48
+    },
+    "sell_price_by_dept_median": {
+      "FOODS_1": 2.64,
+      "FOODS_2": 2.98,
+      "FOODS_3": 2.5
+    },
+    "rel_price": {
+      "n": 1230441,
+      "mean": 0.9956,
+      "min": 0.01,
+      "p10": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p99": 1.0,
+      "max": 1.0
+    }
+  },
+  "price_changes": {
+    "n_series": 5748,
+    "n_series_with_price_gap_after_launch": 0,
+    "changes_per_series": {
+      "n": 5748,
+      "mean": 3.3,
+      "min": 0.0,
+      "p10": 0.0,
+      "p25": 1.0,
+      "p50": 2.0,
+      "p75": 5.0,
+      "p90": 9.0,
+      "p99": 18.0,
+      "max": 38.0
+    },
+    "distinct_prices_per_series": {
+      "n": 5748,
+      "mean": 3.1,
+      "min": 1.0,
+      "p10": 1.0,
+      "p25": 2.0,
+      "p50": 3.0,
+      "p75": 4.0,
+      "p90": 6.0,
+      "p99": 10.0,
+      "max": 17.0
+    },
+    "share_series_with_at_least": {
+      "1": 0.7707,
+      "3": 0.4415,
+      "5": 0.2639,
+      "10": 0.0694
+    },
+    "n_series_with_at_least": {
+      "1": 4430,
+      "3": 2538,
+      "5": 1517,
+      "10": 399
+    },
+    "median_changes_by_dept": {
+      "FOODS_1": 2.0,
+      "FOODS_2": 3.0,
+      "FOODS_3": 2.0
+    },
+    "share_weeks_with_change": 0.0156
+  },
+  "promo": {
+    "threshold": 0.95,
+    "window_weeks": 8,
+    "share_weeks_promo": 0.0304,
+    "share_weeks_promo_by_dept": {
+      "FOODS_1": 0.0219,
+      "FOODS_2": 0.041,
+      "FOODS_3": 0.0284
+    },
+    "share_weeks_promo_by_store": {
+      "CA_1": 0.0219,
+      "CA_2": 0.021,
+      "CA_3": 0.0556,
+      "CA_4": 0.0214
+    },
+    "n_series_ever_promo": 2893,
+    "discount_depth_overall": {
+      "n": 37445,
+      "mean": 0.1403,
+      "min": 0.0503,
+      "p10": 0.0672,
+      "p25": 0.0909,
+      "p50": 0.12,
+      "p75": 0.1681,
+      "p90": 0.2513,
+      "p99": 0.3472,
+      "max": 0.99
+    },
+    "discount_depth_by_dept": {
+      "FOODS_1": {
+        "n": 4459,
+        "mean": 0.1391,
+        "min": 0.0534,
+        "p50": 0.122,
+        "p90": 0.2016,
+        "p95": 0.2347,
+        "p99": 0.5,
+        "max": 0.9011
+      },
+      "FOODS_2": {
+        "n": 12548,
+        "mean": 0.1365,
+        "min": 0.0504,
+        "p50": 0.1122,
+        "p90": 0.2346,
+        "p95": 0.316,
+        "p99": 0.3843,
+        "max": 0.7481
+      },
+      "FOODS_3": {
+        "n": 20438,
+        "mean": 0.143,
+        "min": 0.0503,
+        "p50": 0.12,
+        "p90": 0.2649,
+        "p95": 0.2754,
+        "p99": 0.3455,
+        "max": 0.99
+      }
+    },
+    "n_promo_weeks_discount_over_50pct": 155,
+    "episodes": {
+      "n": 6171,
+      "by_end": {
+        "censored": {
+          "n_episodes": 53,
+          "promo_weeks": 238,
+          "length_weeks": {
+            "n": 53,
+            "mean": 4.5,
+            "min": 1.0,
+            "p50": 4.0,
+            "p90": 7.0,
+            "max": 7.0
+          },
+          "max_discount": {
+            "n": 53,
+            "mean": 0.1065,
+            "min": 0.0593,
+            "p50": 0.1101,
+            "p90": 0.1319,
+            "max": 0.2188
+          }
+        },
+        "expired": {
+          "n_episodes": 4363,
+          "promo_weeks": 30855,
+          "length_weeks": {
+            "n": 4363,
+            "mean": 7.1,
+            "min": 7.0,
+            "p50": 7.0,
+            "p90": 7.0,
+            "max": 14.0
+          },
+          "max_discount": {
+            "n": 4363,
+            "mean": 0.1333,
+            "min": 0.0503,
+            "p50": 0.1136,
+            "p90": 0.2086,
+            "max": 0.7354
+          }
+        },
+        "price_up": {
+          "n_episodes": 1755,
+          "promo_weeks": 6352,
+          "length_weeks": {
+            "n": 1755,
+            "mean": 3.6,
+            "min": 1.0,
+            "p50": 3.0,
+            "p90": 7.0,
+            "max": 14.0
+          },
+          "max_discount": {
+            "n": 1755,
+            "mean": 0.2126,
+            "min": 0.0504,
+            "p50": 0.1902,
+            "p90": 0.3356,
+            "max": 0.99
+          }
+        }
+      },
+      "length_weeks": {
+        "n": 6171,
+        "mean": 6.1,
+        "min": 1.0,
+        "p10": 2.0,
+        "p25": 6.0,
+        "p50": 7.0,
+        "p75": 7.0,
+        "p90": 7.0,
+        "p99": 9.0,
+        "max": 14.0
+      },
+      "expired_length_equals_window_minus_1": 4292
+    }
+  }
+}

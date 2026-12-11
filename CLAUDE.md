@@ -185,3 +185,39 @@ RetailOptima/
   promo-flag edge cases, DML on synthetic data, optimizer budget respected and optimum on
   a toy problem.
 - Keep notebooks out of the pipeline; logic lives in `src/`.
+
+## 8. Decisions log
+
+Decisions taken after Phase 1. They override anything above that conflicts with them.
+
+### D1 — Promo flag vs. permanent price cuts
+- The `promo` flag (trailing 8-week max price) mostly captures **permanent price cuts**:
+  82.4 % of flagged weeks (see `docs/data_notes.md`).
+- Keep `promo` as a forecasting feature (it has no look-ahead).
+- Add a second flag `tpr` in the data stage: `price < threshold × regular_price` **and** the
+  price returns to at least `threshold × that regular_price` within 4 weeks.
+  `tpr` uses future prices: **analysis only, never a forecasting feature.**
+- Phase 4 treatment: **log price with item-store fixed effects** (within-series demeaning),
+  which does not reset after permanent cuts. Add a robustness check restricted to `tpr`
+  episodes.
+- The README must say the elasticity mainly reflects **shelf-price changes**, since M5 has no
+  display, feature or ad data.
+
+### D2 — Discount cap
+- Phase 5 caps discounts per department at the **95th percentile of observed discounts**,
+  read from `reports/data/data_profile.json`. Not the maximum, which outliers drive (e.g. a
+  $0.01 price).
+- Never hard-code the cap values.
+
+### D3 — Suspected stock-outs
+- Add a `suspect_oos` day flag in the data stage. In a series with mean daily sales λ (over its
+  priced days), a zero-sales run of length L is flagged when `exp(−λ × L) < 0.001` (threshold
+  in config).
+- Exclude flagged days from LightGBM training.
+- Drop weekly-panel weeks that are fully flagged from the elasticity data.
+- Report forecast metrics twice: on all days and on non-flagged days.
+- statsforecast models train on the full series.
+
+### Timing
+Implement D1's `tpr` flag and D3 at the **start of Phase 2**, as an extension of the ingest
+stage, with tests.
